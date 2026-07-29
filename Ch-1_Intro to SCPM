@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Boardroom | SCM Chapter 1 Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0a0908;
+    --charcoal: #16130f;
+    --panel: #1c1712;
+    --panel-2: #221c15;
+    --gold: #d4af37;
+    --gold-bright: #f4d878;
+    --gold-dim: #8a6d1f;
+    --bronze: #b8860b;
+    --cream: #f2ead9;
+    --cream-dim: #cbbfa4;
+    --green: #2f7a4f;
+    --red: #a13d3d;
+    --line: rgba(212,175,55,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(212,175,55,0.08), transparent 45%),
+      radial-gradient(ellipse at 100% 110%, rgba(212,175,55,0.06), transparent 50%),
+      var(--black);
+    color:var(--cream);
+    font-family:'Jost', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:36px 18px 60px;
+  }
+  .stage{
+    width:100%;
+    max-width:760px;
+  }
+
+  /* ---------- Letterhead ---------- */
+  .letterhead{
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .seal{
+    width:46px;height:46px;margin:0 auto 14px;
+    border:1.5px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .seal::before{
+    content:"";
+    position:absolute; inset:5px;
+    border:1px solid var(--gold-dim);
+    border-radius:50%;
+  }
+  .seal svg{width:20px;height:20px;fill:var(--gold);}
+  .eyebrow{
+    letter-spacing:0.35em;
+    font-size:11px;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:42px;
+    line-height:1.05;
+    margin:0 0 8px;
+    color:var(--gold-bright);
+    letter-spacing:0.01em;
+  }
+  .subtitle{
+    font-size:14px;
+    color:var(--cream-dim);
+    font-weight:300;
+    letter-spacing:0.02em;
+  }
+  .divider{
+    width:100%;
+    height:1px;
+    margin:22px 0;
+    background:linear-gradient(90deg, transparent, var(--gold-dim) 20%, var(--gold) 50%, var(--gold-dim) 80%, transparent);
+    opacity:0.6;
+  }
+
+  /* ---------- Card ---------- */
+  .card{
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:34px 32px;
+    position:relative;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    width:14px;height:14px;
+    border:1px solid var(--gold-dim);
+    opacity:0.7;
+  }
+  .card::before{ top:8px; left:8px; border-right:none; border-bottom:none;}
+  .card::after{ bottom:8px; right:8px; border-left:none; border-top:none;}
+
+  /* ---------- Start Screen ---------- */
+  #start-screen p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:var(--cream-dim);
+    font-weight:300;
+    margin:0 0 22px;
+  }
+  .stat-row{
+    display:flex; gap:14px; margin-bottom:26px; flex-wrap:wrap;
+  }
+  .stat-chip{
+    flex:1;
+    min-width:130px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:12px 14px;
+    text-align:center;
+    background:rgba(212,175,55,0.03);
+  }
+  .stat-chip .num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:26px;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .stat-chip .lab{
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    margin-top:2px;
+  }
+  label.field-label{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold-dim);
+    margin-bottom:8px;
+  }
+  input[type="text"]{
+    width:100%;
+    background:var(--black);
+    border:1px solid var(--line);
+    color:var(--cream);
+    font-family:'Jost', sans-serif;
+    font-size:15px;
+    padding:13px 14px;
+    border-radius:4px;
+    outline:none;
+    margin-bottom:22px;
+    transition:border-color .2s;
+  }
+  input[type="text"]:focus{ border-color:var(--gold); }
+
+  .btn{
+    appearance:none;
+    border:1px solid var(--gold);
+    background:linear-gradient(180deg, var(--gold-bright), var(--bronze));
+    color:#1a1409;
+    font-family:'Jost', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    letter-spacing:0.04em;
+    padding:14px 26px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:transform .15s, box-shadow .15s, filter .15s;
+    width:100%;
+  }
+  .btn:hover{ filter:brightness(1.08); transform:translateY(-1px); box-shadow:0 8px 20px -8px rgba(212,175,55,0.5);}
+  .btn:active{ transform:translateY(0); }
+  .btn:disabled{ opacity:0.35; cursor:not-allowed; filter:none; transform:none; box-shadow:none;}
+  .btn-ghost{
+    background:transparent;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    font-weight:500;
+  }
+  .btn-ghost:hover{ border-color:var(--gold); background:rgba(212,175,55,0.06);}
+  .btn-row{ display:flex; gap:12px; margin-top:24px; }
+  .btn-row .btn{ width:auto; flex:1; }
+
+  /* ---------- Quiz Screen ---------- */
+  #quiz-screen{ display:none; }
+  .progress-wrap{ margin-bottom:22px; }
+  .progress-meta{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--cream-dim); margin-bottom:9px;
+  }
+  .progress-meta .score-live{ color:var(--gold); font-weight:600; }
+  .progress-track{
+    height:6px; width:100%;
+    background:rgba(255,255,255,0.05);
+    border-radius:3px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--bronze), var(--gold), var(--gold-bright));
+    background-size:200% 100%;
+    border-radius:3px;
+    transition:width .45s cubic-bezier(.65,0,.35,1);
+  }
+
+  .q-type-tag{
+    display:inline-block;
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--black);
+    background:var(--gold);
+    padding:4px 10px;
+    border-radius:3px;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .q-type-tag.multi{ background:var(--cream); }
+
+  #question-text{
+    font-family:'Cormorant Garamond', serif;
+    font-size:25px;
+    font-weight:600;
+    line-height:1.35;
+    color:var(--cream);
+    margin:0 0 22px;
+  }
+
+  .options{ display:flex; flex-direction:column; gap:11px; margin-bottom:8px; }
+  .option{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,0.015);
+    padding:14px 16px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+    font-size:14.5px;
+    font-weight:300;
+    color:var(--cream);
+  }
+  .option:hover{ border-color:var(--gold-dim); background:rgba(212,175,55,0.05); }
+  .option .marker{
+    flex:0 0 auto;
+    width:20px;height:20px;
+    border:1.5px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+    font-size:12px;
+    transition:all .15s;
+  }
+  .option.mcq .marker{ border-radius:50%; }
+  .option.multi .marker{ border-radius:4px; }
+  .option.selected{ border-color:var(--gold); background:rgba(212,175,55,0.1); }
+  .option.selected .marker{ background:var(--gold); border-color:var(--gold); color:var(--black); }
+  .option.selected .marker::after{ content:"●"; font-size:9px; }
+  .option.multi.selected .marker::after{ content:"✓"; font-size:12px; }
+
+  .option.correct{ border-color:var(--green); background:rgba(47,122,79,0.14); }
+  .option.correct .marker{ background:var(--green); border-color:var(--green); color:var(--cream);}
+  .option.incorrect{ border-color:var(--red); background:rgba(161,61,61,0.14); }
+  .option.incorrect .marker{ background:var(--red); border-color:var(--red); color:var(--cream);}
+  .option.locked{ cursor:default; }
+
+  .hint-zone{ margin:20px 0 6px; }
+  .hint-toggle{
+    background:none; border:none;
+    color:var(--gold-dim);
+    font-family:'Jost', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    cursor:pointer;
+    display:flex; align-items:center; gap:7px;
+    padding:0;
+    transition:color .15s;
+  }
+  .hint-toggle:hover{ color:var(--gold); }
+  .hint-toggle svg{ width:13px;height:13px; fill:currentColor; }
+  .hint-box{
+    display:none;
+    margin-top:10px;
+    padding:13px 15px;
+    border-left:2px solid var(--gold);
+    background:rgba(212,175,55,0.05);
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--cream-dim);
+    font-style:italic;
+    font-weight:300;
+    border-radius:0 4px 4px 0;
+  }
+  .hint-box.show{ display:block; }
+
+  .feedback-line{
+    margin-top:18px;
+    font-size:13.5px;
+    font-weight:500;
+    letter-spacing:0.02em;
+    display:none;
+    padding:10px 14px;
+    border-radius:4px;
+  }
+  .feedback-line.show{ display:block; }
+  .feedback-line.good{ color:#a9d4b8; background:rgba(47,122,79,0.12); }
+  .feedback-line.bad{ color:#e0aeae; background:rgba(161,61,61,0.12); }
+
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:26px; gap:12px;}
+  .nav-row .btn{ width:auto; }
+
+  /* ---------- Results ---------- */
+  #results-screen{ display:none; text-align:center; }
+  .stamp{
+    width:132px; height:132px;
+    margin:6px auto 22px;
+    border:3px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    transform:rotate(-8deg) scale(0.5);
+    opacity:0;
+    animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) .15s forwards;
+    position:relative;
+  }
+  .stamp::before{ content:""; position:absolute; inset:8px; border:1px solid var(--gold-dim); border-radius:50%; }
+  @keyframes stampIn{ to{ transform:rotate(-8deg) scale(1); opacity:1; } }
+  .stamp .grade{
+    font-family:'Cormorant Garamond', serif;
+    font-size:34px; font-weight:700; color:var(--gold-bright);
+    letter-spacing:0.02em;
+  }
+  .stamp .grade-sub{
+    font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--gold-dim); margin-top:2px;
+  }
+  #results-screen h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:30px;
+    color:var(--cream);
+    margin:0 0 6px;
+  }
+  #results-verdict{
+    color:var(--cream-dim);
+    font-size:14.5px;
+    font-weight:300;
+    margin-bottom:26px;
+  }
+  .score-summary{
+    display:flex; gap:14px; justify-content:center; margin-bottom:28px; flex-wrap:wrap;
+  }
+
+  /* ---------- Leaderboard ---------- */
+  #leaderboard-screen{ display:none; }
+  .lb-item{
+    display:flex; align-items:center; gap:14px;
+    padding:13px 6px;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .lb-item:last-child{ border-bottom:none; }
+  .lb-rank{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px; font-weight:700; color:var(--gold-dim);
+    width:28px; text-align:center; flex:0 0 auto;
+  }
+  .lb-item:nth-child(1) .lb-rank{ color:var(--gold-bright); }
+  .lb-name{ flex:1; color:var(--cream); font-weight:400; }
+  .lb-score{ color:var(--gold); font-weight:600; font-family:'Cormorant Garamond', serif; font-size:18px;}
+  .lb-empty{
+    text-align:center; padding:30px 10px; color:var(--cream-dim); font-size:13.5px; font-style:italic;
+  }
+  .lb-note{
+    font-size:11.5px; color:var(--cream-dim); text-align:center; margin-top:16px; opacity:0.7;
+  }
+
+  footer.page-foot{
+    text-align:center;
+    margin-top:26px;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold-dim);
+    opacity:0.65;
+  }
+
+  @media (max-width:520px){
+    .card{ padding:26px 20px; }
+    h1{ font-size:32px; }
+    #question-text{ font-size:21px; }
+    .stat-chip{ min-width:100px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="letterhead">
+    <div class="seal"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.8H21l-5.6 4.1 2.1 6.8L12 15.6l-5.5 4.1 2.1-6.8L3 8.8h6.8z"/></svg></div>
+    <div class="eyebrow">CA Final &middot; SCPM Set-B</div>
+    <h1>The Boardroom Assessment</h1>
+    <div class="subtitle">Chapter 1 &mdash; Introduction to Strategic Cost Management</div>
+  </div>
+
+  <div class="card">
+
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <p>A closed-door session on the frameworks that separate a scorekeeper from a strategic champion: the mindset shift, Mendelow's Matrix, Porter's models, the Business Model &amp; Value Proposition Canvases, and the modern role of the management accountant.</p>
+
+      <div class="stat-row">
+        <div class="stat-chip"><div class="num" id="stat-total">24</div><div class="lab">Questions</div></div>
+        <div class="stat-chip"><div class="num">Mixed</div><div class="lab">Question Types</div></div>
+        <div class="stat-chip"><div class="num">&infin;</div><div class="lab">No Timer</div></div>
+      </div>
+
+      <label class="field-label" for="player-name">Enter your name for the leaderboard</label>
+      <input type="text" id="player-name" placeholder="e.g. Avishi Gupta" maxlength="24">
+
+      <button class="btn" id="start-btn">Begin the Assessment</button>
+      <button class="btn btn-ghost" id="view-lb-btn" style="margin-top:12px;">View Leaderboard</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Question 1 of 24</span>
+          <span class="score-live">Score: <span id="live-score">0</span> / <span id="live-total">24</span></span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <span class="q-type-tag" id="q-type-tag">Single Answer</span>
+      <div id="question-text"></div>
+
+      <div class="options" id="options-container"></div>
+
+      <div class="hint-zone">
+        <button class="hint-toggle" id="hint-toggle">
+          <svg viewBox="0 0 24 24"><path d="M9 21h6v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .6.4 1 1 1h6c.6 0 1-.4 1-1v-2.3c1.8-1.2 3-3.3 3-5.7 0-3.9-3.1-7-7-7z"/></svg>
+          <span id="hint-toggle-text">Reveal a hint</span>
+        </button>
+        <div class="hint-box" id="hint-box"></div>
+      </div>
+
+      <div class="feedback-line" id="feedback-line"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="submit-btn">Check Answer</button>
+        <button class="btn" id="next-btn" disabled>Next Question &rarr;</button>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-screen">
+      <div class="stamp"><div class="grade" id="stamp-grade">A</div><div class="grade-sub" id="stamp-sub">Approved</div></div>
+      <h2 id="results-title">Session Closed</h2>
+      <div id="results-verdict"></div>
+      <div class="score-summary">
+        <div class="stat-chip"><div class="num" id="final-score">0</div><div class="lab">Correct</div></div>
+        <div class="stat-chip"><div class="num" id="final-pct">0%</div><div class="lab">Accuracy</div></div>
+      </div>
+      <button class="btn" id="save-score-btn">Save Score to Leaderboard</button>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="retry-btn">Retake Assessment</button>
+        <button class="btn btn-ghost" id="goto-lb-btn">Leaderboard</button>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD SCREEN -->
+    <div id="leaderboard-screen">
+      <div class="eyebrow" style="text-align:left;">Standings</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:26px; margin:4px 0 20px; color:var(--cream);">The Leaderboard</h2>
+      <div id="lb-list"></div>
+      <div class="lb-note">Shared across everyone who takes this assessment. Names and scores are visible to other participants.</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="lb-back-btn">Back</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="page-foot">Prepared by CA Avishi Gupta &middot; fintapedu.com</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    type:"mcq",
+    q:"According to the mindset-shift framework, the TRADITIONAL cost management approach defines the accountant's role as a...",
+    options:["Champion (Proactive)","Scorekeeper (Reactive)","Strategic Partner","Innovation Advocate"],
+    correct:[1],
+    hint:"Think about who simply records history versus who actively drives the game forward."
+  },
+  {
+    type:"mcq",
+    q:"The STRATEGIC (as opposed to traditional) mindset in cost management is primarily focused on...",
+    options:["Cost Reduction","Value Creation","Internal Scorekeeping","Minimising all investment"],
+    correct:[1],
+    hint:"Its mantra is 'Align Cost with Strategy', not just 'cut costs = profit'."
+  },
+  {
+    type:"multi",
+    q:"In Mendelow's Power/Interest Matrix, which TWO quadrants belong to stakeholders with HIGH power?",
+    options:["Keep Satisfied","Manage Closely (Key Players)","Minimal Effort","Monitor, Keep Informed"],
+    correct:[0,1],
+    hint:"Power sits on the vertical axis — look at the top row of the matrix."
+  },
+  {
+    type:"mcq",
+    q:"A stakeholder with HIGH power but LOW interest should be...",
+    options:["Monitored with minimal effort","Kept satisfied","Managed closely as a key player","Kept informed only"],
+    correct:[1],
+    hint:"High power but disengaged — you don't want them to suddenly become interested and unhappy."
+  },
+  {
+    type:"multi",
+    q:"In Strategic Positioning Analysis, which elements form part of the INTERNAL assessment (as opposed to the external Environment/STEEPLE)?",
+    options:["Strengths","Weaknesses","Opportunities","Threats","Resources & Competencies","Culture & Values"],
+    correct:[0,1,4,5],
+    hint:"SWOT splits: S and W look inward; O and T look outward at the environment."
+  },
+  {
+    type:"mcq",
+    q:"Cost leadership advantage is primarily derived from...",
+    options:["Brand loyalty and premium pricing","Economies of scale and cost-effective inputs","Wide product range and after-sales service","Niche market focus"],
+    correct:[1],
+    hint:"Think learning curves, process re-engineering, and low-cost distribution channels."
+  },
+  {
+    type:"mcq",
+    q:"Differentiation advantage is sourced mainly from...",
+    options:["Learning curves and process re-engineering","Quality, innovation, and customer relations","Low-cost distribution channels","Scale-driven efficiency"],
+    correct:[1],
+    hint:"Includes design, know-how, performance, and after-sales service."
+  },
+  {
+    type:"mcq",
+    q:"Porter's 'Kiss of Death' refers to a firm that...",
+    options:["Successfully combines cost leadership and differentiation","Focuses only on a narrow niche","Gets 'stuck in the middle', pursuing both strategies without focus","Ignores the risk of competitor imitation"],
+    correct:[2],
+    hint:"It lacks the low-cost structure to compete on price AND the uniqueness to compete on value."
+  },
+  {
+    type:"multi",
+    q:"Which of the following are PRIMARY activities in Porter's Value Chain?",
+    options:["Inbound Logistics","Operations","Human Resource Management","Marketing & Sales","Procurement","Service"],
+    correct:[0,1,3,5],
+    hint:"Support activities are Firm Infrastructure, HR, Technology Development, and Procurement — everything else here is primary."
+  },
+  {
+    type:"mcq",
+    q:"In the Business Model Canvas, 'Revenue Streams' and 'Cost Structure' belong to which broad area?",
+    options:["Value Proposition","Financial Viability","Customer Interface (Front Stage)","Efficiency (Back Stage) only"],
+    correct:[1],
+    hint:"It's the bottom layer of the canvas — where money in meets money out."
+  },
+  {
+    type:"mcq",
+    q:"'Problem-Solution Fit' in the Value Proposition Canvas is achieved when...",
+    options:["Real customers validate the proposition in the market","The value map matches the customer profile on paper","The firm achieves cost leadership","Revenue exceeds cost structure"],
+    correct:[1],
+    hint:"This happens before real-world traction — it's a fit that exists 'on paper'."
+  },
+  {
+    type:"mcq",
+    q:"'Product-Market Fit' is achieved when...",
+    options:["The value map matches the customer profile theoretically","The market validates the value proposition and it gains real traction","The Business Model Canvas is completed","All stakeholders are kept satisfied"],
+    correct:[1],
+    hint:"This is the real-world proof point — actual customers responding to the offer."
+  },
+  {
+    type:"multi",
+    q:"In the Value Proposition Canvas, which elements belong to the 'Value Map' side (what the business offers), as opposed to the Customer Profile?",
+    options:["Products & Services","Gain Creators","Pain Relievers","Customer Jobs","Pains","Gains"],
+    correct:[0,1,2],
+    hint:"The Value Map is built by the business; the Customer Profile describes the customer."
+  },
+  {
+    type:"mcq",
+    q:"Netflix's AI recommendation engine primarily addresses which customer pain point?",
+    options:["Slow charging times","High price sensitivity","Decision paralysis / search fatigue","Insufficient product range"],
+    correct:[2],
+    hint:"It's about reducing the effort of choosing what to watch."
+  },
+  {
+    type:"mcq",
+    q:"High barriers to entry (capital requirements, regulation, proprietary technology) primarily reduce which of Porter's Five Forces?",
+    options:["Bargaining Power of Buyers","Threat of New Entrants","Threat of Substitutes","Rivalry Among Existing Competitors"],
+    correct:[1],
+    hint:"Barriers stop new competitors from walking through the door."
+  },
+  {
+    type:"mcq",
+    q:"Bargaining power of buyers is HIGH when...",
+    options:["Customers are few, buy in large volumes, and can switch easily","Suppliers are few and critical to the business","Switching costs are high","Barriers to entry are high"],
+    correct:[0],
+    hint:"Think of a handful of large buyers who can play sellers against each other."
+  },
+  {
+    type:"multi",
+    q:"Which Porter's Forces are most impacted by the 'Legal/Regulatory' STEEPLE factor?",
+    options:["Threat of New Entrants","Bargaining Power of Suppliers","Threat of Substitutes","Rivalry Among Existing Competitors"],
+    correct:[0,1],
+    hint:"Compliance laws and patents raise entry barriers, and labour regulations can strengthen a key 'supplier' — organised labour."
+  },
+  {
+    type:"mcq",
+    q:"Cloud infrastructure (like AWS) lowering the cost of entry for software startups is a real-world example of which STEEPLE factor's impact on Porter's Forces?",
+    options:["Social / Cultural","Technological","Economic","Environmental"],
+    correct:[1],
+    hint:"It's about removing the need for costly servers — a shift in technology, not policy or culture."
+  },
+  {
+    type:"mcq",
+    q:"According to Prahalad & Hamel's '3 Tests', one criterion for identifying a genuine Core Competency is that it provides access to...",
+    options:["Cheaper raw materials","New markets","Government subsidies","A larger workforce"],
+    correct:[1],
+    hint:"Besides being hard to imitate and contributing to customer benefit, it should open doors to new markets."
+  },
+  {
+    type:"mcq",
+    q:"Key Success Factors (KSFs) are described as 'Dynamic', meaning...",
+    options:["They never change once identified","They change over time as competition evolves","They only apply to newly formed companies","They are fixed permanently by regulation"],
+    correct:[1],
+    hint:"What wins customers today (e.g. price) may not be what wins them tomorrow (e.g. innovation)."
+  },
+  {
+    type:"mcq",
+    q:"In IT/IS value chain applications, ERP Systems primarily support which activity?",
+    options:["Marketing & Sales","Firm Infrastructure","Inbound Logistics","Operations"],
+    correct:[1],
+    hint:"ERP integrates data across the WHOLE organisation for planning and control — that's a support, not a primary, activity."
+  },
+  {
+    type:"mcq",
+    q:"The Management Accountant's role has transformed from a traditional 'scorekeeper' into a...",
+    options:["Pure external auditor","Strategic leader and 'champion'","Data entry specialist only","Outsourced consultant"],
+    correct:[1],
+    hint:"They now partner with management to align structure, resources, and culture with strategy."
+  },
+  {
+    type:"mcq",
+    q:"'Management by Wandering Around' (MBWA) is described as a technique for...",
+    options:["Reducing production costs directly","Informal communication and dialogue with staff","Auditing physical inventory","Selecting new suppliers"],
+    correct:[1],
+    hint:"It's an informal method to reduce resistance to change by talking to people on the ground."
+  },
+  {
+    type:"multi",
+    q:"Which of the following are examples of IT/IS applications used within the Inbound Logistics activity?",
+    options:["Barcoding & RFID","Virtual Warehousing","JIT (Just-In-Time) System","CRM Databases","Digital Marketing"],
+    correct:[0,1,2],
+    hint:"CRM and Digital Marketing sit under Marketing & Sales, not Inbound Logistics."
+  }
+];
+
+// ---------- State ----------
+let current = 0;
+let score = 0;
+let answered = false;
+let selected = new Set();
+let playerName = "";
+
+const totalQ = QUESTIONS.length;
+document.getElementById('stat-total').textContent = totalQ;
+document.getElementById('live-total').textContent = totalQ;
+
+// ---------- Screens ----------
+const screens = {
+  start: document.getElementById('start-screen'),
+  quiz: document.getElementById('quiz-screen'),
+  results: document.getElementById('results-screen'),
+  leaderboard: document.getElementById('leaderboard-screen')
+};
+function showScreen(name){
+  Object.values(screens).forEach(s => s.style.display = 'none');
+  screens[name].style.display = 'block';
+}
+
+// ---------- Start ----------
+document.getElementById('start-btn').addEventListener('click', () => {
+  const nameInput = document.getElementById('player-name').value.trim();
+  playerName = nameInput || "Anonymous Strategist";
+  current = 0; score = 0;
+  showScreen('quiz');
+  renderQuestion();
+});
+document.getElementById('view-lb-btn').addEventListener('click', () => {
+  showScreen('leaderboard');
+  loadLeaderboard();
+});
+document.getElementById('lb-back-btn').addEventListener('click', () => showScreen('start'));
+
+// ---------- Render Question ----------
+function renderQuestion(){
+  answered = false;
+  selected = new Set();
+  const item = QUESTIONS[current];
+
+  document.getElementById('progress-label').textContent = `Question ${current+1} of ${totalQ}`;
+  document.getElementById('live-score').textContent = score;
+  document.getElementById('progress-fill').style.width = `${(current/totalQ)*100}%`;
+
+  const tag = document.getElementById('q-type-tag');
+  if(item.type === 'multi'){
+    tag.textContent = 'Select All That Apply';
+    tag.classList.add('multi');
+  } else {
+    tag.textContent = 'Single Answer';
+    tag.classList.remove('multi');
+  }
+
+  document.getElementById('question-text').textContent = item.q;
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  item.options.forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = `option ${item.type}`;
+    div.dataset.idx = idx;
+    div.innerHTML = `<span class="marker"></span><span class="opt-text">${opt}</span>`;
+    div.addEventListener('click', () => selectOption(idx, item.type));
+    container.appendChild(div);
+  });
+
+  document.getElementById('hint-box').classList.remove('show');
+  document.getElementById('hint-box').textContent = item.hint;
+  document.getElementById('hint-toggle-text').textContent = 'Reveal a hint';
+
+  document.getElementById('feedback-line').classList.remove('show','good','bad');
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').style.display = 'inline-block';
+  document.getElementById('submit-btn').textContent = 'Check Answer';
+  document.getElementById('next-btn').disabled = true;
+  document.getElementById('next-btn').textContent = current === totalQ-1 ? 'See Results →' : 'Next Question →';
+}
+
+function selectOption(idx, type){
+  if(answered) return;
+  const optionEls = document.querySelectorAll('.option');
+  if(type === 'mcq'){
+    selected = new Set([idx]);
+    optionEls.forEach(el => el.classList.remove('selected'));
+    optionEls[idx].classList.add('selected');
+  } else {
+    if(selected.has(idx)){
+      selected.delete(idx);
+      optionEls[idx].classList.remove('selected');
+    } else {
+      selected.add(idx);
+      optionEls[idx].classList.add('selected');
+    }
+  }
+}
+
+document.getElementById('hint-toggle').addEventListener('click', () => {
+  const box = document.getElementById('hint-box');
+  const label = document.getElementById('hint-toggle-text');
+  box.classList.toggle('show');
+  label.textContent = box.classList.contains('show') ? 'Hide hint' : 'Reveal a hint';
+});
+
+document.getElementById('submit-btn').addEventListener('click', () => {
+  if(answered) return;
+  if(selected.size === 0) return;
+  answered = true;
+
+  const item = QUESTIONS[current];
+  const correctSet = new Set(item.correct);
+  const isCorrect = correctSet.size === selected.size && [...correctSet].every(i => selected.has(i));
+
+  const optionEls = document.querySelectorAll('.option');
+  optionEls.forEach((el, idx) => {
+    el.classList.add('locked');
+    if(correctSet.has(idx)) el.classList.add('correct');
+    else if(selected.has(idx)) el.classList.add('incorrect');
+  });
+
+  const fb = document.getElementById('feedback-line');
+  fb.classList.add('show');
+  if(isCorrect){
+    score++;
+    fb.classList.add('good');
+    fb.textContent = '✓ Correct — well analysed.';
+  } else {
+    fb.classList.add('bad');
+    const correctText = item.options.filter((_,i)=>correctSet.has(i)).join(', ');
+    fb.textContent = `✗ Not quite. Correct answer: ${correctText}`;
+  }
+
+  document.getElementById('live-score').textContent = score;
+  document.getElementById('submit-btn').style.display = 'none';
+  document.getElementById('next-btn').disabled = false;
+});
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  if(current < totalQ-1){
+    current++;
+    renderQuestion();
+  } else {
+    document.getElementById('progress-fill').style.width = '100%';
+    showResults();
+  }
+});
+
+// ---------- Results ----------
+function showResults(){
+  showScreen('results');
+  const pct = Math.round((score/totalQ)*100);
+  document.getElementById('final-score').textContent = `${score}/${totalQ}`;
+  document.getElementById('final-pct').textContent = `${pct}%`;
+
+  const stampGrade = document.getElementById('stamp-grade');
+  const stampSub = document.getElementById('stamp-sub');
+  const verdict = document.getElementById('results-verdict');
+  const stampEl = document.querySelector('.stamp');
+
+  let grade, sub, verdictText, color;
+  if(pct >= 90){ grade='A+'; sub='Boardroom Ready'; verdictText='Exceptional command of the frameworks. You think like a strategic champion, not a scorekeeper.'; color='var(--gold)'; }
+  else if(pct >= 75){ grade='A'; sub='Approved'; verdictText='Strong grasp of strategic cost management. A quick revision of the missed points will seal it.'; color='var(--gold)'; }
+  else if(pct >= 50){ grade='B'; sub='Under Review'; verdictText='A solid foundation, but a few frameworks need another pass before the boardroom.'; color='var(--bronze)'; }
+  else { grade='C'; sub='Revise & Resubmit'; verdictText="Time to return to the chapter — focus on Porter's models and the canvases."; color='var(--red)'; }
+
+  stampGrade.textContent = grade;
+  stampSub.textContent = sub;
+  stampEl.style.borderColor = color;
+  stampGrade.style.color = color;
+  verdict.textContent = verdictText;
+
+  document.getElementById('save-score-btn').disabled = false;
+  document.getElementById('save-score-btn').textContent = 'Save Score to Leaderboard';
+}
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  current = 0; score = 0;
+  showScreen('quiz');
+  renderQuestion();
+});
+
+document.getElementById('goto-lb-btn').addEventListener('click', () => {
+  showScreen('leaderboard');
+  loadLeaderboard();
+});
+
+// ---------- Leaderboard (persistent, shared) ----------
+document.getElementById('save-score-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('save-score-btn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  try{
+    const entry = {
+      name: playerName,
+      score: score,
+      total: totalQ,
+      pct: Math.round((score/totalQ)*100),
+      ts: Date.now()
+    };
+    const key = `entry:${Date.now()}:${Math.random().toString(36).slice(2,7)}`;
+    const result = await window.storage.set(key, JSON.stringify(entry), true);
+    if(result){
+      btn.textContent = 'Saved ✓';
+    } else {
+      btn.textContent = 'Could not save — try again';
+      btn.disabled = false;
+    }
+  } catch(e){
+    console.error('Leaderboard save error:', e);
+    btn.textContent = 'Could not save — try again';
+    btn.disabled = false;
+  }
+});
+
+async function loadLeaderboard(){
+  const listEl = document.getElementById('lb-list');
+  listEl.innerHTML = '<div class="lb-empty">Loading standings...</div>';
+  try{
+    const listResult = await window.storage.list('entry:', true);
+    const keys = (listResult && listResult.keys) ? listResult.keys : [];
+    if(keys.length === 0){
+      listEl.innerHTML = '<div class="lb-empty">No scores recorded yet. Be the first strategist on the board.</div>';
+      return;
+    }
+    const entries = [];
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value){
+          entries.push(JSON.parse(r.value));
+        }
+      } catch(e){ /* skip unreadable entry */ }
+    }
+    entries.sort((a,b) => b.pct - a.pct || b.score - a.score || a.ts - b.ts);
+    const top = entries.slice(0, 15);
+    listEl.innerHTML = '';
+    top.forEach((e, i) => {
+      const div = document.createElement('div');
+      div.className = 'lb-item';
+      div.innerHTML = `
+        <span class="lb-rank">${i+1}</span>
+        <span class="lb-name">${escapeHtml(e.name)}</span>
+        <span class="lb-score">${e.score}/${e.total}</span>
+      `;
+      listEl.appendChild(div);
+    });
+  } catch(e){
+    console.error('Leaderboard load error:', e);
+    listEl.innerHTML = '<div class="lb-empty">Could not load the leaderboard right now.</div>';
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>
